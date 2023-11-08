@@ -1,11 +1,43 @@
-To setup your own Uptimeflare on Cloudflare, Please follow these steps:
+#### Prerequisite
+1. Your Cloudflare account (free plan is enough, no credit card required)
+2. A working PC with NodeJS installed (tested on NodeJS 16, should work on 18)
 
-1. Fork this repository into your own GitHub account. *(BTW gives it a star if it helps you :P)*
+#### Setup steps
 
-2. Get an API Token from Cloudflare dashboard with template `Edit Workers`.
+To setup your own Uptimeflare on Cloudflare:
 
-3. Set your API Token as GitHub environment variables.
+1. `git clone` or [direct download](https://github.com/lyc8503/UptimeFlare/archive/refs/heads/main.zip) this repo to your own laptop.
 
-4. Edit config files to add your monitors.
+2. Edit config files to define your monitors.
 
-5. Any updates in your repo should be deployed to Cloudflare in minutes.
+3. Open a terminal and execute the following commands.
+
+```bash
+# If not already in the root of the repo, cd into it
+cd UptimeFlare
+
+# Deploy pages
+npm install
+npx wrangler pages project create uptimeflare --production-branch main --compatibility-flags "nodejs_compat" --compatibility-date "2023-11-08"
+npx @cloudflare/next-on-pages
+npx wrangler pages deploy .vercel/output/static --project-name uptimeflare
+
+# Navigate into worker
+cd worker
+npm install
+
+```
+
+4. As Cloudflare hasn't implemented KV bindings for Pages in wrangler, you have to manually set that via Dashboard. 
+
+5. To update or modify your config:
+```bash
+# In root directory of the repo
+npx @cloudflare/next-on-pages && npx wrangler pages deploy .vercel/output/static --project-name uptimeflare
+
+cd worker
+npx wrangler deploy
+
+
+## TODO: KV BINDING
+```
