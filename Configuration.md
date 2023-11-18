@@ -34,7 +34,7 @@ const config = {
       // `name` is used at status page and callback message
       name: 'Github Monitor',
       // `method` should be a valid HTTP Method
-      method: 'GET',
+      method: 'POST',
       // `target` is a valid URL
       target: 'https://example.com',
       // [OPTIONAL] `expectedCode` is an array of acceptable HTTP response codes, if not specified, default to 2xx
