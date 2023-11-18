@@ -10,7 +10,7 @@ To setup your own Uptimeflare on Cloudflare:
 
    ![Creating Cloudflare API Token](https://github.com/lyc8503/UptimeFlare/assets/36782264/a4e2ba57-6cae-49c0-a82a-e6dd0a141505)
 
-2. Create a copy of this repo in your account via clicking `Use this template`. Optionally make it private if you don't want others to see your monitor definitions. (You may directly include token there).
+2. Create a copy of [this repo](https://github.com/lyc8503/UptimeFlare) in your account via clicking `Use this template`. Optionally make it private if you don't want others to see your monitor definitions. (You may directly include token there).
 
    ![Create your own repo](https://github.com/lyc8503/UptimeFlare/assets/36782264/424d7be4-fec9-4c62-8efe-2ba486084111)
 
@@ -18,7 +18,7 @@ To setup your own Uptimeflare on Cloudflare:
 
    ![Set token](https://github.com/lyc8503/UptimeFlare/assets/36782264/3e5e23a9-8163-49fb-9acf-530174cdd107)
 
-4. Edit the `uptime.config.ts` file (located at the root of your own repo) to define your monitors and customize your status page, refer to the docs or use the original file as an example.
+4. Edit the `uptime.config.ts` file (located at the root of your own repo) to define your monitors and customize your status page, refer to [the docs](https://github.com/lyc8503/UptimeFlare/wiki/Configuration) and use the original file as an example.
 
    After editing, Navigate to `Actions` to see the progress of deployment. When the pipeline succeeds, you should see the status page deployed successfully in your Cloudflare account at `Workers & Pages`.
 
