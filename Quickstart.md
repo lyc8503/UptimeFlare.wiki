@@ -1,43 +1,21 @@
 #### Prerequisite
-1. Your Cloudflare account (free plan is enough, no credit card required)
-2. A working PC with NodeJS installed (tested on NodeJS 16, should work on 18)
+- Your Cloudflare account (free plan is enough, no credit card required)
+- Your GitHub account to run Actions to deploy
 
 #### Setup steps
 
 To setup your own Uptimeflare on Cloudflare:
 
-1. `git clone` or [direct download](https://github.com/lyc8503/UptimeFlare/archive/refs/heads/main.zip) this repo to your own laptop.
+1. Create an API Token at https://dash.cloudflare.com/profile/api-tokens, using `Edit Cloudflare Workers` template.
 
-2. Edit config files to define your monitors.
+![Creating Cloudflare API Token](https://github.com/lyc8503/UptimeFlare/assets/36782264/a4e2ba57-6cae-49c0-a82a-e6dd0a141505)
 
-3. Open a terminal and execute the following commands.
+2. Create a copy of this repo in your account via clicking `Use this template`. Optionally make it private if you don't want others to see your monitor definitions. (You may directly include token there).
 
-```bash
-# If not already in the root of the repo, cd into it
-cd UptimeFlare
+![Create your own repo](https://github.com/lyc8503/UptimeFlare/assets/36782264/424d7be4-fec9-4c62-8efe-2ba486084111)
 
-# Deploy pages
-npm install
-npx wrangler pages project create uptimeflare --production-branch main --compatibility-flags "nodejs_compat" --compatibility-date "2023-11-08"
-npx @cloudflare/next-on-pages
-npx wrangler pages deploy .vercel/output/static --project-name uptimeflare
+3. Set your Cloudflare API Token in `Settings - Secrets and variables - Actions`
 
-# Navigate into worker
-cd worker
-npm install
 
-```
-
-4. As Cloudflare hasn't implemented KV bindings for Pages in wrangler, you have to manually set that via Dashboard. 
 
 5. To update or modify your config:
-```bash
-# In root directory of the repo
-npx @cloudflare/next-on-pages && npx wrangler pages deploy .vercel/output/static --project-name uptimeflare
-
-cd worker
-npx wrangler deploy
-
-
-## TODO: KV BINDING
-```
