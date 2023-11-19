@@ -48,6 +48,8 @@ const config = {
       },
       // [OPTIONAL] body to be sent
       body: "Hello, world!",
+      // [OPTIONAL] if specified, the response must contains the keyword to be considered as operational.
+      responseKeyword: "success"
     },
     // Example TCP Monitor
     {
