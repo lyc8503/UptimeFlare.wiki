@@ -37,7 +37,7 @@ In our usecase, cron-triggered worker runs at a random Edge datacenter chosen by
    Nmap done: 256 IP addresses (1 host up) scanned in 9.65 seconds
    ```
    
-   We found only one working IP `8.34.71.1` in `8.34.71.0/24`. However, the first IP (`8.x.x.1`) in a range usually don't handle worker requests, and we can't use this range for workers. So we continue to try `8.25.97.0/24`, `8.34.201.0/24` sequentially... On the third attempt, there're 10 hosts up in `8.34.201.0/24` so we have found 9 available IPs excluding `8.34.201.1`. We just arbitrarily choose `8.34.201.12` in it.
+   We found only one working IP `8.34.71.1` in `8.34.71.0/24`. However, the first IP (`8.x.x.1`) in a range usually don't handle worker requests, and we can't use this range for workers as there's no IP left. So we continue to try `8.25.97.0/24`, `8.34.201.0/24` sequentially... On the third attempt, there're 10 hosts up in `8.34.201.0/24` so we have found 9 available IPs excluding `8.34.201.1`. We just arbitrarily choose `8.34.201.12` in it.
 
 3. The final step is to setup route for your worker. Navigate to your zone (aka. your domain at Step 1) in Cloudflare Dashboard, click `Add route` under `Workers Route`.
     
