@@ -39,6 +39,32 @@ In our usecase, cron-triggered worker runs at a random Edge datacenter chosen by
    
    We found only one working IP `8.34.71.1` in `8.34.71.0/24`. However, the first IP (`8.x.x.1`) in a range usually don't handle worker requests, and we can't use this range for workers as there's no IP left. So we continue to try `8.25.97.0/24`, `8.34.201.0/24` sequentially... On the third attempt, there're 10 hosts up in `8.34.201.0/24` so we have found 9 available IPs excluding `8.34.201.1`. We just arbitrarily choose `8.34.201.12` in it.
 
+   ```
+   root@server:~# nmap -sP 8.34.201.0/24
+   Starting Nmap 7.80 ( https://nmap.org ) at 2023-12-08 14:57 CST
+   Nmap scan report for 8.34.201.1
+   Host is up (0.12s latency).
+   Nmap scan report for 8.34.201.3
+   Host is up (0.10s latency).
+   Nmap scan report for 8.34.201.5
+   Host is up (0.12s latency).
+   Nmap scan report for 8.34.201.6
+   Host is up (0.11s latency).
+   Nmap scan report for 8.34.201.7
+   Host is up (0.10s latency).
+   Nmap scan report for 8.34.201.8
+   Host is up (0.10s latency).
+   Nmap scan report for 8.34.201.9
+   Host is up (0.10s latency).
+   Nmap scan report for 8.34.201.10
+   Host is up (0.10s latency).
+   Nmap scan report for 8.34.201.11
+   Host is up (0.12s latency).
+   Nmap scan report for 8.34.201.12
+   Host is up (0.11s latency).
+   Nmap done: 256 IP addresses (10 hosts up) scanned in 6.22 seconds
+   ```
+
 3. The final step is to setup route for your worker. Navigate to your zone (aka. your domain at Step 1) in Cloudflare Dashboard, click `Add route` under `Workers Route`.
     
    <img src="https://github.com/lyc8503/UptimeFlare/assets/36782264/a654e4f7-01f0-432c-bbfa-104f8e32370e" width=80% height=80%>
