@@ -16,7 +16,7 @@ In our usecase, cron-triggered worker runs at a random Edge datacenter chosen by
 
 2. Now we have to find a geo-specific IP address. These IPs are in `AS13335` and `8.0.0.0/8` range. I have already downloaded the `Free IP to Country + IP to ASN` database from [ipinfo.io](https://ipinfo.io/) and used `grep '^8\.[0-9]*\.[0-9]*\.0,.*AS13335' country_asn.csv` to filter out [this list](https://github.com/lyc8503/UptimeFlare/files/13610226/cloudflare_ip.txt) so you don't have to do it by yourself.
 
-   Download the list and find the IP range you want. For example, I'd like to test my homelab from Japan as it's physically nearer to where I am (China Mainland), so I search for "Japan" in the list and get 6 available ip ranges.
+   Download the list and find the IP range you want. For example, I'd like to test my homelab from Japan as it's physically nearer to where I am (China Mainland), so I search for "Japan" in the list and get 6 available IP ranges.
 
    ```
    8.34.71.0,8.34.71.255,JP,Japan,AS,Asia,AS13335,"Cloudflare, Inc.",cloudflare.com
@@ -39,6 +39,19 @@ In our usecase, cron-triggered worker runs at a random Edge datacenter chosen by
    
    Now we found one working IP `8.34.71.1`. If you found no available IPs, try another IP range or make sure your ISP doesn't block certain ICMP requests.
 
+3. The final step is to setup route for your worker. Navigate to your zone (aka. your domain at Step 1) in Cloudflare Dashboard, click `Add route` under `Workers Route`.
+    
+   <img src="https://github.com/lyc8503/UptimeFlare/assets/36782264/a654e4f7-01f0-432c-bbfa-104f8e32370e" width=80% height=80%>
 
+   Use a route prefix that are easy to remember, I am using `jp` (for Japan) here. Enter `jp.lyc8503.eu.org/*` for route and choose `uptimeflare_worker` for worker, click `Save`.
+   
+   <img src="https://github.com/lyc8503/UptimeFlare/assets/36782264/d2b8f91c-ad3a-4540-8d77-eadeb69baa38" width=80% height=80%>
+   
+   Under the same zone, add a proxied DNS A record with `jp` as name and the geo-specific IP you get from Step 2 (`8.34.71.1`) as content.
 
+   <img src="https://github.com/lyc8503/UptimeFlare/assets/36782264/5024cc41-fe9e-45bb-a1ce-b91e5d838904" width=80% height=80%>
+
+   Now it's done! Visit the domain you just setup in your browser, you should see a `Remote worker is working...` response. **The URL `https://jp.lyc8503.eu.org/` is what you need in the config file as `checkLocationWorkerRoute` field.** Protocol `http` or `https` may depend on your zone settings, you can easily check that by visiting the URL in your browser and see which one your browser is using.
+
+   
 
