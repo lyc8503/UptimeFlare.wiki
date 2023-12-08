@@ -37,7 +37,7 @@ In our usecase, cron-triggered worker runs at a random Edge datacenter chosen by
    Nmap done: 256 IP addresses (1 host up) scanned in 9.65 seconds
    ```
    
-   Now we found one working IP `8.34.71.1`. If you found no available IPs, try another IP range or make sure your ISP doesn't block certain ICMP requests.
+   We found only one working IP `8.34.71.1` in `8.34.71.0/24`. However, the first IP (`8.x.x.1`) in a range usually don't handle worker requests, and we can't use this range for workers. So we continue to try `8.25.97.0/24`, `8.34.201.0/24` sequentially... On the third attempt, there're 10 hosts up in `8.34.201.0/24` so we have found 9 available IPs excluding `8.34.201.1`. We just arbitrarily choose `8.34.201.12` in it.
 
 3. The final step is to setup route for your worker. Navigate to your zone (aka. your domain at Step 1) in Cloudflare Dashboard, click `Add route` under `Workers Route`.
     
@@ -47,9 +47,9 @@ In our usecase, cron-triggered worker runs at a random Edge datacenter chosen by
    
    <img src="https://github.com/lyc8503/UptimeFlare/assets/36782264/d2b8f91c-ad3a-4540-8d77-eadeb69baa38" width=80% height=80%>
    
-   Under the same zone, add a proxied DNS A record with `jp` as name and the geo-specific IP you get from Step 2 (`8.34.71.1`) as content.
+   Under the same zone, add a proxied DNS A record with `jp` as name and the geo-specific IP you get from Step 2 (`8.34.201.12`) as content.
 
-   <img src="https://github.com/lyc8503/UptimeFlare/assets/36782264/5024cc41-fe9e-45bb-a1ce-b91e5d838904" width=80% height=80%>
+   <img src="https://github.com/lyc8503/UptimeFlare/assets/36782264/5d74a6de-34df-445a-875a-c4490f3256a1" width=80% height=80%>
 
    Now it's done! Visit the domain you just setup in your browser, you should see a `Remote worker is working...` response. **The URL `https://jp.lyc8503.eu.org/` is what you need in the config file as `checkLocationWorkerRoute` field.** Protocol `http` or `https` may depend on your zone settings, you can easily check that by visiting the URL in your browser and see which one your browser is using.
 
