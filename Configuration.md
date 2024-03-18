@@ -99,7 +99,6 @@ const escapeMarkdown = (text: string) => {
 async function notify(
   env: any,
   monitor: any,
-  isUp: boolean,
   timeIncidentStart: number,
   timeNow: number,
   reason: string,
