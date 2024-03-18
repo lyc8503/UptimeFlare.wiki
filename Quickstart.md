@@ -25,3 +25,27 @@ To setup your own Uptimeflare on Cloudflare:
    ![Cloudflare Dashboard](https://github.com/lyc8503/UptimeFlare/assets/36782264/3ef1b03b-1238-4be7-9438-bd6f95f25162)
 
 5. To update or modify your config later, just edit `uptime.config.ts` again. If your configuration is correct, the pipeline will pick up your changes and apply them to your Cloudflare Pages automatically.
+
+#### Optionally: Setup Telegram Bot
+
+To setup your own Telegram Bot:
+
+1. Create a bot with BotFather at https://t.me/botfather, and obtain the bot token.
+2. Create a group chat/Channel and add the bot to the group.
+3. Obtain the chat ID, you can:
+    - By adding https://t.me/raw_data_bot to your chanel or group; (*Recommended*)
+    - Or by sending a message to the bot and then visiting https://api.telegram.org/bot<YourBOTToken>/getUpdates; [Read More](https://gist.github.com/nafiesl/4ad622f344cd1dc3bb1ecbe468ff9f8a)
+4. Set you worker environment variables for:
+   - SECRET_TELEGRAM_CHAT_ID: string;
+   - SECRET_TELEGRAM_API_TOKEN: string;
+
+
+#### Optionally: Setup [Bark](https://bark.day.app/)
+
+To setup your own Bark:
+
+1. Follow the instructions on https://bark.day.app/#/deploy (*onrender is recommended*)
+2. Set you worker environment variables for:
+  - BARK_SERVER: string;
+  - BARK_DEVICE_KEY: string;
+
