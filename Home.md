@@ -17,6 +17,9 @@ UptimeFlare is an fully open source project under the [Apache License](https://g
 - [Custom domain setup](https://github.com/lyc8503/UptimeFlare/wiki/Use-your-own-domain-for-status-page-with-CNAME)  
   You can associate your own domain name with your status page instead of the default `pages.dev`.
 
+- [Setup notification](https://github.com/lyc8503/UptimeFlare/wiki/Setup-notification)  
+  You can set up notifications and the worker will notify you when the server state changes.
+
 - [Geo-specific check setup](https://github.com/lyc8503/UptimeFlare/wiki/Geo-specific-checks-setup)  
   You can specify the region in which monitoring runs to improve connectivity issues and reduce monitoring latency.
 
