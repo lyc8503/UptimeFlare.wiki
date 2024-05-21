@@ -2,7 +2,7 @@
 
 Currently, UptimeFlare uses [Apprise](https://github.com/caronc/apprise) to send notifications and supports 100+ notification channels.
 
-However, the apprise library is written in Python, and Cloudflare's recently released python worker still has problems deploying apprise. So we are using Vercel serverless deployment for now and this part may change in the future. You can also use the [Apprise API](https://github.com/caronc/apprise-api) deployed by your own.
+However, the apprise library is written in Python, and Cloudflare's recently released python worker [still has problems deploying apprise](https://github.com/lyc8503/apprise_vercel/issues/1#issuecomment-2123283890). So we are using Vercel serverless deployment for now and this part may change in the future. You can also use the [Apprise API](https://github.com/caronc/apprise-api) deployed by your own.
 
 To setup:
 
