@@ -8,13 +8,15 @@ This project will be updated from time to time with new features, so if you wish
    
    ![upgrade](https://github.com/lyc8503/UptimeFlare/assets/36782264/d2ce29e3-cd98-4bac-8086-288f70a71ace)
 
-   This should trigger an automatic update. If an error occurs with the deployment after the update, you may need to check the latest documentation to see if the configuration file has changed.
-   
+   This should trigger an automatic update. After waiting for a short while (less than 30s), refresh the page and you can see the newly triggered task with its execution result. If a green checkmark is displayed, it means that the code has been updated successfully.
+
    If there is a problem with the update (Actions run with a red cross), click on the corresponding entry to see the detailed error log:
 
    1. `nothing to commit, working tree clean`: This means you're already on the latest version and don't need to update!
 
-   2. `refusing to allow a GitHub App to create or update workflow .github/workflows/xxx.yaml without workflows permission`: This means that the workflow file for this repository has been updated, which is normal and can sometimes happen. In this case, you need to manually create a token [here](https://github.com/settings/tokens?type=beta) with **Workflows** and **Contents** permissions and fill it in when the Actions are triggered.
+   2. `refusing to allow a GitHub App to create or update workflow .github/workflows/xxx.yaml without workflows permission`: This means that the workflow file for this repository has been updated, which is normal and can sometimes happen. In this case, Actions can't update itself without a token, you need to manually create a token [here](https://github.com/settings/tokens?type=beta) with **Workflows** and **Contents** permissions, put it into the input box in the figure above when you try again.
+   
+   If an error occurs with the deployment after the update, you may need to check the latest documentation to see if the configuration file has changed.
 
 ---
 
