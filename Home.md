@@ -11,7 +11,7 @@ UptimeFlare is an fully open source project under the [Apache License](https://g
 
 ## Advanced configs
 
-- [Update your repo after update](https://github.com/lyc8503/UptimeFlare/wiki/Update-your-repo-after-update)  
+- [Synchronize updates from upstream](https://github.com/lyc8503/UptimeFlare/wiki/Synchronize-updates-from-upstream)  
   The main UptimeFlare repository is constantly updated and you can update your deployed projects when new features are available.
 
 - [Custom domain setup](https://github.com/lyc8503/UptimeFlare/wiki/Use-your-own-domain-for-status-page-with-CNAME)  
