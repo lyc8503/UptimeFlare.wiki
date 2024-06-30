@@ -10,7 +10,7 @@ Example Response:
   "updatedAt": 1719764731, // Last updated timestamp
   "monitors": {
     "www": {               // Key is `id` in config
-      "up": true,          // Status (boolean)
+      "up": true,          // Current status (boolean)
       "latency": 65,       // Latency at last monitor
       "location": "SIN",   // Datacenter used at last monitor
       "message": "OK"      // Description of current status (Error message in case of DOWN)
