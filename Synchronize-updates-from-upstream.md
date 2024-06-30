@@ -14,7 +14,7 @@ This project will be updated from time to time with new features, so if you wish
 
    1. `nothing to commit, working tree clean`: This means you're already on the latest version and don't need to update!
 
-   2. `refusing to allow a GitHub App to create or update workflow .github/workflows/xxx.yaml without workflows permission`: This means that the workflow file for this repository has been updated, which is normal and can sometimes happen. In this case, Actions can't update itself without a token, you need to manually create a token [here](https://github.com/settings/tokens?type=beta) with **Workflows** and **Contents** permissions, put it into the input box in the figure above when you try again.
+   2. `refusing to allow a GitHub App to create or update workflow .github/workflows/xxx.yaml without workflows permission`: This means that the workflow file for this repository has been updated, which is normal and can sometimes happen. In this case, Actions can't update itself without a token, you need to manually create a token [here](https://github.com/settings/tokens?type=beta) with **Workflows** and **Contents** permissions, put it into the input box in the figure above when you try again. After a successful update, you can safely delete the token that is no longer needed.
    
    If an error occurs with the deployment after the update, you may need to check the latest documentation to see if the configuration file has changed.
 
