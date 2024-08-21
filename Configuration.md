@@ -29,9 +29,12 @@ WorkerConfig is mainly used in the worker for monitoring, the main monitors are 
 
 Normally you don't need to change `kvWriteCooldownMinutes` and `callbacks`, just leave them at their default values.
 
+If you want to make your status page private (of course it's optional), you may set up a username and password by providing `passwordProtection`.
+
 ```typescript
 const workerConfig = {
   kvWriteCooldownMinutes: 3,
+  passwordProtection: 'username:password',
   monitors: [
     {
       id: 'foo_monitor',
@@ -104,6 +107,7 @@ const pageConfig = {
 
 const workerConfig = {
   kvWriteCooldownMinutes: 3,
+  passwordProtection: 'username:password',
   monitors: [
     {
       id: 'google_monitor',
