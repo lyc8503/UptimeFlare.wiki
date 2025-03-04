@@ -1,3 +1,5 @@
+⚠ This feature is **NOT** working right now for some users/regions due to internal Cloudflare changes. I'm planning on implementing a new version of geo-specific check feature. Refer to #55.
+
 While Cloudflare doesn't officially support specifying the region in which the worker will run, there are some workarounds (refer to [this](https://community.cloudflare.com/t/how-to-run-workers-on-specific-datacenter-colos/385851) and [this](https://community.cloudflare.com/t/how-to-force-region-in-cloudflare-workers/557016)) that can be used to accomplish this.
 
 ### How it works
