@@ -1,0 +1,37 @@
+Check proxy is an alternative to the old `checkLocationWorkerRoute` configuration and is mainly used to configure the region in which the monitoring will run (a.k.a. geo specific checks), but can also be used to detect intranet deployments of services that are not publicly available.
+
+It's aiming at simplifying the configuration process and providing a more stable monitoring method compared to the old `checkLocationWorkerRoute`.
+
+Currently, you have two deployment options:
+
+### Option 1 - Cloudflare (self-contained)
+
+TODO, Working In Progress
+
+### Option 2 - Third-party platforms / VPS
+
+There is a Node.js HTTP implementation of check proxy in the project's `proxy` folder. You can run it in any environment that supports Node.js and have UptimeFlare monitor the target via proxy.
+
+For example, you have a Linux server in mainland China and want to use it to monitor other services in mainland China (to get more accurate latency data, or to reduce false positives caused by connectivity issues).
+
+You can deploy the check proxy like this:
+
+```bash
+git clone https://github.com/lyc8503/UptimeFlare
+cd UptimeFlare/proxy
+npm install
+node api/index.js
+```
+
+It will expose a HTTP service on port 3000. Assuming the domain `vps.example.com` points to your server IP, you can use `http://vps.example.com:3000/` as your `checkProxy` configuration. You are free to use a reverse proxy to configure HTTPs or a different path for it, though note that due to Cloudflare's limitations, you can't use bare IPs as URLs or use self-signed TLS certificates.
+
+---
+
+If you don't want to use a server, you can also deploy the check proxy using other third-party platforms that support Node.js. Vercel (free plan) is used as a simple example below, but you can deploy it using any platform you trust (e.g. Amazon Lambda, GCP Cloud Run, Aliyun FC, Netlify, Fly.io, etc.). Different platforms may have different configurations, please refer to the documentation of the platform you are using.
+
+1. Create [new project](https://vercel.com/new) and import the UptimeFlare project **under YOUR account**. Choose `proxy` folder as root folder.
+   <img src="https://github.com/user-attachments/assets/50bc6c3b-e7fd-4a43-a922-5a9c4af1f700" width=480 />
+
+2. Use the publicly accessible URL as `checkProxy`, e.g. `https://your-custom-name.vercel.app/` on Vercel.
+   <img src="https://github.com/user-attachments/assets/f28bbf02-b9b5-4374-9b56-d1c725d0df97" width=720 />
+
