@@ -1,6 +1,10 @@
-⚠ This feature is **NOT** working right now for **SOME** users/regions due to internal Cloudflare changes. I'm planning on implementing a new version of geo-specific check feature. Refer to #55.
+⚠ **WARNING**: The old `checkLocationWorkerRoute` configuration was not working on some people's accounts due to internal changes in Cloudflare, and an increasing number of people were reporting issues. So it has been removed on **2025-04-13** and will no longer be in effect in subsequent deployments.
 
-While Cloudflare doesn't officially support specifying the region in which the worker will run, there are some workarounds (refer to [this](https://community.cloudflare.com/t/how-to-run-workers-on-specific-datacenter-colos/385851) and [this](https://community.cloudflare.com/t/how-to-force-region-in-cloudflare-workers/557016)) that can be used to accomplish this.
+Thanks to all those who have tried using UptimeFlare for their input on this feature, I'm currently trying to implement a new, better `checkProxy` feature to replace this configuration. Please refer to https://github.com/lyc8503/UptimeFlare/wiki/Check-proxy-setup.
+
+~~⚠ This feature is **NOT** working right now for **SOME** users/regions due to internal Cloudflare changes. I'm planning on implementing a new version of geo-specific check feature. Refer to #55.~~
+
+~~While Cloudflare doesn't officially support specifying the region in which the worker will run, there are some workarounds (refer to [this](https://community.cloudflare.com/t/how-to-run-workers-on-specific-datacenter-colos/385851) and [this](https://community.cloudflare.com/t/how-to-force-region-in-cloudflare-workers/557016)) that can be used to accomplish this.~~
 
 ### How it works
 
