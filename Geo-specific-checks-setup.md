@@ -1,4 +1,4 @@
-⚠ **WARNING**: The old `checkLocationWorkerRoute` configuration was not working on some people's accounts due to internal changes in Cloudflare, and an increasing number of people were reporting issues. So it has been removed on **2025-04-13** and will no longer be in effect in subsequent deployments.
+⚠ **WARNING**: The old `checkLocationWorkerRoute` configuration was not working on some people's accounts due to internal changes in Cloudflare, and an increasing number of people were reporting issues. So it has been **REMOVED** on **2025-04-13** and will no longer be in effect in subsequent deployments.
 
 Thanks to all those who have tried using UptimeFlare for their input on this feature, I'm currently trying to implement a new, better `checkProxy` feature to replace this configuration. Please refer to https://github.com/lyc8503/UptimeFlare/wiki/Check-proxy-setup.
 
@@ -17,13 +17,13 @@ In our scenario, a cron-triggered worker operates at a random Edge datacenter se
 
 ### Setup
 
-1. To implement this approach, you must have an active domain (also known as a zone) on Cloudflare. Please note that this domain is NOT associated with [your status page's domain](https://github.com/lyc8503/UptimeFlare/wiki/Use-your-own-domain-for-status-page-with-CNAME). If you don't possess a domain on Cloudflare, you can register a free domain (for instance, [eu.org](https://nic.eu.org/)). This domain is solely for internal use and won't be visible to others.
+1. ~~To implement this approach, you must have an active domain (also known as a zone) on Cloudflare. Please note that this domain is NOT associated with [your status page's domain](https://github.com/lyc8503/UptimeFlare/wiki/Use-your-own-domain-for-status-page-with-CNAME). If you don't possess a domain on Cloudflare, you can register a free domain (for instance, [eu.org](https://nic.eu.org/)). This domain is solely for internal use and won't be visible to others.~~
 
    For instance, I am using `lyc8503.eu.org`.
 
-2. The next step is to identify a geo-specific IP address. These IPs fall within the `AS13335` and `8.0.0.0/8` range. I have already downloaded the `Free IP to Country + IP to ASN` database from [ipinfo.io](https://ipinfo.io/) and used `grep '^8\.[0-9]*\.[0-9]*\.0,.*AS13335' country_asn.csv` to filter out [this list](https://github.com/lyc8503/UptimeFlare/files/13610226/cloudflare_ip.txt), saving you the trouble.
+2. ~~The next step is to identify a geo-specific IP address. These IPs fall within the `AS13335` and `8.0.0.0/8` range. I have already downloaded the `Free IP to Country + IP to ASN` database from [ipinfo.io](https://ipinfo.io/) and used `grep '^8\.[0-9]*\.[0-9]*\.0,.*AS13335' country_asn.csv` to filter out [this list](https://github.com/lyc8503/UptimeFlare/files/13610226/cloudflare_ip.txt), saving you the trouble.~~
 
-   Download the list and select the IP range that suits your needs. For instance, I want to test my homelab from Japan as it's geographically closer to my location (Mainland China), so I search for "Japan" in the list and find 6 available IP ranges.
+   ~~Download the list and select the IP range that suits your needs. For instance, I want to test my homelab from Japan as it's geographically closer to my location (Mainland China), so I search for "Japan" in the list and find 6 available IP ranges.~~
 
    ```
    8.34.71.0,8.34.71.255,JP,Japan,AS,Asia,AS13335,"Cloudflare, Inc.",cloudflare.com
@@ -34,7 +34,7 @@ In our scenario, a cron-triggered worker operates at a random Edge datacenter se
    8.38.172.0,8.38.172.255,JP,Japan,AS,Asia,AS13335,"Cloudflare, Inc.",cloudflare.com
    ```
 
-   As not all IPs in the range are accessible, we'll use `nmap` to identify the available IPs. Execute `sudo nmap -sP 8.34.71.0/24` to scan the first `/24` IP range using ICMP ping (these servers don't respond to TCP ping).
+   ~~As not all IPs in the range are accessible, we'll use `nmap` to identify the available IPs. Execute `sudo nmap -sP 8.34.71.0/24` to scan the first `/24` IP range using ICMP ping (these servers don't respond to TCP ping).~~
 
    ```
    root@server:~# nmap -sP 8.34.71.0/24
@@ -44,7 +44,7 @@ In our scenario, a cron-triggered worker operates at a random Edge datacenter se
    Nmap done: 256 IP addresses (1 host up) scanned in 9.65 seconds
    ```
    
-   We found only one operational IP `8.34.71.1` in `8.34.71.0/24`. However, the first IP (`8.x.x.1`) in a range typically doesn't handle worker requests, and we can't use this range for workers as there's no IP left. So we continue to try `8.25.97.0/24`, `8.34.201.0/24` sequentially... On the third attempt, there're 10 hosts up in `8.34.201.0/24` so we have found 9 available IPs excluding `8.34.201.1`. We just arbitrarily choose `8.34.201.12` in it.
+   ~~We found only one operational IP `8.34.71.1` in `8.34.71.0/24`. However, the first IP (`8.x.x.1`) in a range typically doesn't handle worker requests, and we can't use this range for workers as there's no IP left. So we continue to try `8.25.97.0/24`, `8.34.201.0/24` sequentially... On the third attempt, there're 10 hosts up in `8.34.201.0/24` so we have found 9 available IPs excluding `8.34.201.1`. We just arbitrarily choose `8.34.201.12` in it.~~
 
    ```
    root@server:~# nmap -sP 8.34.201.0/24
@@ -72,19 +72,19 @@ In our scenario, a cron-triggered worker operates at a random Edge datacenter se
    Nmap done: 256 IP addresses (10 hosts up) scanned in 6.22 seconds
    ```
 
-3. The final step involves setting up a route for your worker. Begin by navigating to your zone (i.e., the domain you set up in Step 1) in the Cloudflare Dashboard and clicking on `Add route` under the `Workers Route` section.
+3. ~~The final step involves setting up a route for your worker. Begin by navigating to your zone (i.e., the domain you set up in Step 1) in the Cloudflare Dashboard and clicking on `Add route` under the `Workers Route` section.~~
 
    ![Workers Route](https://github.com/lyc8503/UptimeFlare/assets/36782264/a654e4f7-01f0-432c-bbfa-104f8e32370e)
 
-   Choose a route prefix that's easy to remember. In this example, we're using `jp` (for Japan). Enter `jp.lyc8503.eu.org/*` for the route and select `uptimeflare_worker` for the worker, then click `Save`.
+   ~~Choose a route prefix that's easy to remember. In this example, we're using `jp` (for Japan). Enter `jp.lyc8503.eu.org/*` for the route and select `uptimeflare_worker` for the worker, then click `Save`.~~
 
    ![Route Setup](https://github.com/lyc8503/UptimeFlare/assets/36782264/d2b8f91c-ad3a-4540-8d77-eadeb69baa38)
 
-   Within the same zone, add a proxied DNS A record with `jp` as the name and the geo-specific IP you obtained in Step 2 (`8.34.201.12`) as the content.
+   ~~Within the same zone, add a proxied DNS A record with `jp` as the name and the geo-specific IP you obtained in Step 2 (`8.34.201.12`) as the content.~~
 
    ![DNS Setup](https://github.com/lyc8503/UptimeFlare/assets/36782264/5d74a6de-34df-445a-875a-c4490f3256a1)
 
-   That's it! If you visit the domain you just set up in your browser, you should see a `Remote worker is working...` response. **The URL `https://jp.lyc8503.eu.org/` is what you need to enter in the `checkLocationWorkerRoute` field of the config file.** The protocol (`http` or `https`) will depend on your zone settings. You can easily verify this by visiting the URL in your browser and noting which protocol your browser uses.
+   ~~That's it! If you visit the domain you just set up in your browser, you should see a `Remote worker is working...` response. **The URL `https://jp.lyc8503.eu.org/` is what you need to enter in the `checkLocationWorkerRoute` field of the config file.** The protocol (`http` or `https`) will depend on your zone settings. You can easily verify this by visiting the URL in your browser and noting which protocol your browser uses.~~
 
-   **UPDATE**: If you encounter "Too many redirects" error after setting up, you may have to disable "Always Use HTTPS" option in your zone. Refer to [#7](https://github.com/lyc8503/UptimeFlare/issues/7).
+   ~~**UPDATE**: If you encounter "Too many redirects" error after setting up, you may have to disable "Always Use HTTPS" option in your zone. Refer to [#7](https://github.com/lyc8503/UptimeFlare/issues/7).~~
 
