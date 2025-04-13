@@ -1,3 +1,5 @@
+***NOTE**: This is a new feature that was recently added, so please make sure your UptimeFlare has been upgraded to a version released on **2025-04-14** or later.*
+
 Check proxy is an alternative to the old `checkLocationWorkerRoute` configuration and is mainly used to configure the region in which the monitoring will run (a.k.a. geo specific monitoring), but can also be used to detect intranet deployments of services that are not publicly available.
 
 It's aiming at simplifying the configuration process and providing a more stable monitoring method compared to the old `checkLocationWorkerRoute`.
@@ -6,7 +8,23 @@ Currently, you have two deployment options:
 
 ### Option 1 - Cloudflare (self-contained)
 
-TODO, Working In Progress
+Thanks to Cloudflare's recent generosity in providing the [Durable Objects](https://developers.cloudflare.com/durable-objects/what-are-durable-objects/) feature [for free plan](https://developers.cloudflare.com/changelog/2025-04-07-durable-objects-free-tier/), we now have an official way to run monitoring in custom regions.
+
+If nothing goes wrong, all setups are already being done automatically. You just need to start by selecting a Cloudflare location [here](https://developers.cloudflare.com/durable-objects/reference/data-location/#supported-locations-1) and recording its `Parameter`.
+
+For example, if I want my monitoring to run in Western Europe, I should use `weur`, prefix it with `worker://` and put it in the config file as `checkProxy`, then it's done!
+
+A complete configuration example is as simple as:
+
+```javascript
+{
+  id: 'google',
+  name: 'Google',
+  method: 'GET',
+  target: 'https://www.google.com/',
+  checkProxy: 'worker://weur'
+}
+```
 
 ### Option 2 - Third-party serverless platforms / VPS
 
