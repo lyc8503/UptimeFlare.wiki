@@ -102,7 +102,33 @@ The complete configuration for a single monitor is as follows, if you don't know
 
 ### MaintenanceConfig
 
-TODO
+This configuration is intended for the [Scheduled Maintenance](https://github.com/lyc8503/UptimeFlare/wiki/Scheduled-Maintenance) feature. Even if you don't need this feature, please add at least the following line, otherwise the deployment may fail.
+
+```typescript
+const maintenances: MaintenanceConfig[] = []
+```
+
+If you want to use this feature, you can configure scheduled maintenance events like the following. You can configure multiple events without deleting the previous ones.
+
+```typescript
+const maintenances: MaintenanceConfig[] = [
+  {
+    // [Optional] Monitor IDs to be affected by this maintenance
+    monitors: ['foo_monitor', 'bar_monitor'],
+    // [Optional] default to "Scheduled Maintenance" if not specified
+    title: 'Test Maintenance',
+    // Description of the maintenance, will be shown at status page
+    body: 'This is a test maintenance, server software upgrade',
+    // Start time of the maintenance, in UNIX timestamp or ISO 8601 format
+    start: '2025-04-27T00:00:00+08:00',
+    // [Optional] end time of the maintenance, in UNIX timestamp or ISO 8601 format
+    // if not specified, the maintenance will be considered as on-going
+    end: '2025-04-30T00:00:00+08:00',
+    // [Optional] color of the maintenance alert at status page, default to "yellow"
+    color: 'blue',
+  },
+}
+```
 
 
 ### Complete config
