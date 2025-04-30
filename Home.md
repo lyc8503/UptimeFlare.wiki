@@ -23,6 +23,8 @@ UptimeFlare is an fully open source project under the [Apache License](https://g
 - [Geo-specific check setup](https://github.com/lyc8503/UptimeFlare/wiki/Geo-specific-checks-setup)  
   You can specify the region in which monitoring runs to improve connectivity issues and reduce monitoring latency.
 
+- [Scheduled Maintenance](https://github.com/lyc8503/UptimeFlare/wiki/Scheduled-Maintenance)
+
 - [Embed as an iframe](https://github.com/lyc8503/UptimeFlare/wiki/Embed-as-an-iframe)
 
 - [Fetch data in JSON format](https://github.com/lyc8503/UptimeFlare/wiki/Fetch-data-in-JSON-format)
