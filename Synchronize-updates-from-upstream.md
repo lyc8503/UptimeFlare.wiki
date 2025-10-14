@@ -4,7 +4,9 @@ This project will be updated from time to time with new features, so if you wish
 
 ### <mark>BREAKING CHANGES</mark>
 
-This list documents the dates of incompatible changes in UptimeFlare. If your older version predates a certain date, you may need to update your configuration file after upgrading (depends on whether you're using the corresponding feature).
+This list documents the dates of incompatible changes in UptimeFlare. If your older version predates a certain date, you may need to **update your configuration file** after upgrading (depends on whether you're using the corresponding feature).
+
+- **[2025/05/01]** The new maintenance feature requires a minor modification to the configuration file. See the configuration file template on master for details.
 
 - **[2025/04/13]** Due to internal changes at Cloudflare, the old geo-specific check no longer functions in certain accounts. The `checkLocationWorkerRoute` configuration has been removed. Please refer to [the documentation](https://github.com/lyc8503/UptimeFlare/wiki/Check-proxy-setup) for the new and better Check Proxy feature.
 
@@ -31,3 +33,4 @@ This list documents the dates of incompatible changes in UptimeFlare. If your ol
 2. **[Not Recommended]** Use Git on your computer to pull my repository (upstream) and merge it into your own. Refer to: https://stackoverflow.com/questions/56577184/github-pull-changes-from-a-template-repository
 
 3. **[Not Recommended]** Backup your current `uptime.config.ts`, delete your current repository, recreate the repository from the template, set the environment variables (`CLOUDFLARE_API_TOKEN`), restore the config file and you're done!
+
