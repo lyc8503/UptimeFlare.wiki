@@ -2,6 +2,14 @@ This project will be updated from time to time with new features, so if you wish
 
 **NOTE**: UptimeFlare is still a new program that is growing and evolving rapidly, and after upgrading, you may need to **manually update your configuration files** in order for the monitor to continue to function properly. Historical monitoring data will be retained without manual intervention.
 
+### <mark>BREAKING CHANGES</mark>
+
+This list documents the dates of incompatible changes in UptimeFlare. If your older version predates a certain date, you may need to update your configuration file after upgrading (depends on whether you're using the corresponding feature).
+
+- **[2025/04/13]** Due to internal changes at Cloudflare, the old geo-specific check no longer functions in certain accounts. The `checkLocationWorkerRoute` configuration has been removed. Please refer to [the documentation](https://github.com/lyc8503/UptimeFlare/wiki/Check-proxy-setup) for the new and better Check Proxy feature.
+
+### Upgrade Methods
+
 1. **[Recommended]** Only for users who started after **2024/6/30** or have manually updated since then
    
    As shown below, go to `Actions` - `Upstream Sync` - `Run workflow` in your own repository.
