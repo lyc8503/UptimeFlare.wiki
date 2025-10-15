@@ -6,6 +6,8 @@ This project will be updated from time to time with new features, so if you wish
 
 This list documents the dates of incompatible changes in UptimeFlare. If your older version predates a certain date, you may need to **update your configuration file** after upgrading (depends on whether you're using the corresponding feature).
 
+- **[2025/10/15]** We have revised the notification function to utilize a more universal webhook configuration. Users relying on the original Apprise implementation should update their configuration files. Please refer to docs: [Setup Notification](https://github.com/lyc8503/UptimeFlare/wiki/Setup-notification).
+
 - **[2025/05/01]** The new maintenance feature requires a minor modification to the configuration file. See the configuration file template on master for details.
 
 - **[2025/04/13]** Due to internal changes at Cloudflare, the old geo-specific check no longer functions in certain accounts. The `checkLocationWorkerRoute` configuration has been removed. Please refer to [the documentation](https://github.com/lyc8503/UptimeFlare/wiki/Check-proxy-setup) for the new and better Check Proxy feature.
