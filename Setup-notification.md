@@ -1,8 +1,31 @@
-## Apprise
+## Custom Webhook [Recommended]
 
-Currently, UptimeFlare uses [Apprise](https://github.com/caronc/apprise) to send notifications and supports 100+ notification channels.
+Most notification channels support sending messages via their own HTTPS API. You have [these options](https://github.com/lyc8503/UptimeFlare/blob/f541a9939b2b1244137721eb5da2480a1ab3de9a/uptime.config.ts#L91-L114), and you need to refer to the documentation for the notification channel of your choice to fill in them.
 
-However, the apprise library is written in Python, and Cloudflare's recently released python worker [still has problems deploying apprise](https://github.com/lyc8503/apprise_vercel/issues/1#issuecomment-2123283890). So we are using Vercel serverless deployment for now and this part may change in the future. You can also use the [Apprise API](https://github.com/caronc/apprise-api) deployed by your own. *(If you really don't want to introduce an external dependency like Vercel, see [workaround here](https://github.com/lyc8503/UptimeFlare/issues/99#issuecomment-2792956713).)*
+Below are configuration references for some common notification channels:
+
+### Example: Telegram
+
+First, you need to refer to [this document](https://github.com/caronc/apprise/wiki/Notify_telegram) to obtain your own `bot_token` and `chat_id`. Assuming your `bot_token` is `123456:ABCDEF` and your `chat_id` is `5678`, you should configure the webhook as follows.
+
+```typescript
+webhook: {
+  url: 'https://api.telegram.org/bot123456:ABCDEF/sendMessage',
+  payloadType: 'param',
+  payload: {
+    chat_id: 5678,
+    text: '$MSG'
+  },
+},
+```
+
+
+## Apprise [Alternative Method]
+
+UptimeFlare used to use [Apprise](https://github.com/caronc/apprise) to send notifications. However, this requires introducing external dependencies and is not the most elegant solution.
+
+If you **a)** <ins>don't know how to configure the webhook mentioned above</ins>, **b)** <ins>need multiple recipients</ins>, or **c)** <ins>your chosen notification channel doesn't support the HTTPS API</ins>, you can still use the Apprise method described here.  
+(For existing users who deployed before **2025/10/15**, you don't need to redeploy Apprise, but you must update your configuration file.)
 
 To setup:
 
@@ -12,24 +35,24 @@ To setup:
 2. After deploying, you will get a link like `https://testapprise-lyc8503s-projects.vercel.app/`, appending `/notify` to it, and you get the link to the Apprise API server: https://testapprise-lyc8503s-projects.vercel.app/notify
 
 3. Write the URL for sending notifications according to the [Apprise wiki](https://github.com/caronc/apprise/wiki), which has detailed documentation and instructions on how to set up each notification channel.
-   e.g. For telegram, your URL is `tgram://botToken/chatId`
+   e.g. For matrix, your URL is `matrix://{user}:{password}@{matrixhost}/#{room_alias}`.
 
-4. Fill in the `workerConfig.notification` configuration:
+   If you have multiple recipents, you can use a comma `,` to seperate them.
+
+4. Fill in the `webhook` configuration as follows:
 ```typescript
-notification: {
-  appriseApiServer: "https://testapprise-lyc8503s-projects.vercel.app/notify",
-  recipientUrl: "tgram://botToken/chatId",
-  // [Optional] timezone used in notification messages, default to "Etc/GMT"
-  timeZone: "Asia/Shanghai",
-  // [Optional] grace period in minutes before sending a notification
-  // notification will be sent only if the monitor is down for N continuous checks after the initial failure
-  // if not specified, notification will be sent immediately
-  gracePeriod: 5,
+webhook: {
+  url: 'https://testapprise-lyc8503s-projects.vercel.app/notify',
+  payloadType: 'json',
+  payload: {
+    urls: 'matrix://{user}:{password}@{matrixhost}/#{room_alias}',
+    body: '$MSG'
+  },
 },
 ```
 
-## Custom webhook [Only for javascript developers, advanced]
+## Custom callback [Only for javascript developers, advanced]
 
-If you know the javascript language, you can use the `fetch` API in `workerConfig.callbacks` to request the webhook you need without deploying the apprise service.
+If you know the javascript language, you can use the `fetch` API in `workerConfig.callbacks` to request the webhook you need and achieve fully customizable request and notification content. Logs printed in the callback using `console.log` can be viewed in the Cloudflare Dashboard.
 
-WARNING: Prolonged blocking in callbacks can cause the entire monitoring to become abnormal. If you don't know how to debug this situation, don't modify the callbacks, use the apprise method above.
+<mark>WARNING</mark>: Prolonged blocking or excessive CPU time usage in callbacks can cause the entire monitoring to become abnormal. If you don't know how to debug this situation, don't modify the callbacks, use the methods above.
