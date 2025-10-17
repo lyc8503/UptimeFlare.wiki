@@ -19,6 +19,23 @@ webhook: {
 },
 ```
 
+### Example: Wecom Bot (Wechat)
+
+Get your own Webhook URL following [this doc](https://github.com/caronc/apprise/wiki/Notify_wecombot), assuming it's `https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key=abcd`.
+
+```typescript
+webhook: {
+  url: 'https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key=abcd',
+  payloadType: 'json',
+  payload: {
+    msgtype: 'text',
+    text: {
+      content: '$MSG'
+    }
+  }
+},
+```
+
 
 ## Apprise [Alternative Method]
 
