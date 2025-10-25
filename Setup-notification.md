@@ -36,6 +36,20 @@ webhook: {
 },
 ```
 
+### Example: Pushover
+
+```typescript
+webhook: {
+  url: 'https://api.pushover.net/1/messages.json',
+  payloadType: 'x-www-form-urlencoded',
+  payload: {
+    token: 'YOUR_TOKEN_HERE',  
+    user: 'YOUR_USER_KEY',
+    message: '$MSG',
+  },
+}
+```
+
 
 ## Apprise [Alternative Method]
 
