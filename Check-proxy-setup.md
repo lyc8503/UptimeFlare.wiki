@@ -26,7 +26,31 @@ A complete configuration example is as simple as:
 }
 ```
 
-### Option 2 - Third-party serverless platforms / VPS
+### Option 2 - [Experimental] Global ping
+
+<mark>WARNING</mark>: This feature has just been implemented **(2025/10/29)** and still requires further testing. We welcome your feedback! It is known that when using this type of proxy check, `checkProxyFallback` option and HTTP POST monitoring will not function.
+
+Globalping is a third-party monitoring tool that provides probes in over 620 cities worldwide, along with generous free quotas (~9 active monitoring with 1-minute interval). You can achieve more precise ASN/region/network selection through the Globalping platform.
+
+To use it, you first need to register your account on the [Globalping platform](https://globalping.io/) and obtain a token. Assuming your token is `abcdef123456`, you can use `globalping://abcdef123456/` as your check proxy:
+
+```javascript
+{
+  id: 'google',
+  name: 'Google',
+  method: 'GET',
+  target: 'https://www.google.com/',
+  checkProxy: 'globalping://abcdef123456/'
+}
+```
+
+This will randomly select available probes for monitoring globally. In most cases, you'll likely want to specify a region using the [`magic` parameter](https://globalping.io/docs/api.globalping.io#post-/v1/measurements). e.g. Using a probe from mainland China (CN): `globalping://abcdef123456/?magic=CN`.
+
+You can also specify multiple filters simultaneously, e.g. Eyeball network at Shanghai, China `CN+shanghai+eyeball-network`. If you use special characters (`+` here), don't forget to URL-encode them: `globalping://abcdef123456/?magic=CN%2Bshanghai%2Beyeball-network`.
+
+Additionally, if your monitoring target is IPv6-only, you must manually specify `ipVersion` as 6 to select a node that supports IPv6: `globalping://abcdef123456/?magic=CN&ipVersion=6`, otherwise it may raise DNS lookup errors.
+
+### Option 3 - Third-party serverless platforms / VPS
 
 There is a Node.js HTTP implementation of check proxy in the project's `proxy` folder. You can run it in any environment that supports Node.js and have UptimeFlare monitor the target via proxy.
 
