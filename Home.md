@@ -2,7 +2,7 @@ Welcome to the UptimeFlare wiki!
 
 This wiki covers how to install and configure UptimeFlare, If you have any problems installing or using UptimeFlare following this document, please check if the same problem already exists in [Issues](https://github.com/lyc8503/UptimeFlare/issues). If not, you're welcome to open a new issue describing the problem you are experiencing.
 
-UptimeFlare is an fully open source project under the [Apache License](https://github.com/lyc8503/UptimeFlare/blob/main/LICENSE) that needs issues from users and PRs from the community to get better.
+UptimeFlare is a fully open source project under the [Apache License](https://github.com/lyc8503/UptimeFlare/blob/main/LICENSE) that needs issues from users and PRs from the community to get better.
 
 ## Installation & Setup
 
