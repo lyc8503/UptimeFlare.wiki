@@ -1,6 +1,6 @@
 ## Custom Webhook [Recommended]
 
-Most notification channels support sending messages via their own HTTPS API. You have [these options](https://github.com/lyc8503/UptimeFlare/blob/f541a9939b2b1244137721eb5da2480a1ab3de9a/uptime.config.ts#L91-L114), and you need to refer to the documentation for the notification channel of your choice to fill in them.
+Most notification channels support sending messages via their own HTTPS API. You have [these options](https://github.com/lyc8503/UptimeFlare/blob/f541a9939b2b1244137721eb5da2480a1ab3de9a/uptime.config.ts#L91-L114), and you need to refer to the documentation for the notification channel of your choice to fill in them. Optionally, you can setup multiple webhooks by providing an array.
 
 Below are configuration references for some common notification channels:
 
@@ -55,7 +55,7 @@ webhook: {
 
 UptimeFlare used to use [Apprise](https://github.com/caronc/apprise) to send notifications. However, this requires introducing external dependencies and is not the most elegant solution.
 
-If you **a)** <ins>don't know how to configure the webhook mentioned above</ins>, **b)** <ins>need multiple recipients</ins>, or **c)** <ins>your chosen notification channel doesn't support the HTTPS API</ins>, you can still use the Apprise method described here.  
+If you **a)** <ins>don't know how to configure the webhook mentioned above</ins>, or **b)** <ins>your chosen notification channel doesn't support the HTTPS API</ins>, you can still use the Apprise method described here.  
 (For existing users who deployed before **2025/10/15**, you don't need to redeploy Apprise, but you must update your configuration file.)
 
 To setup:
