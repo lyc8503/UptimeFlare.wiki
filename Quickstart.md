@@ -10,6 +10,8 @@ To setup your own Uptimeflare on Cloudflare:
 
    ![Creating Cloudflare API Token](https://github.com/lyc8503/UptimeFlare/assets/36782264/a4e2ba57-6cae-49c0-a82a-e6dd0a141505)
 
+   <mark>Note</mark>: If you're using a new Cloudflare account or you've never used any Workers-related features before, please go to the dashboard and open the Workers menu. Opening the Workers landing page for the first time will create a workers.dev subdomain automatically, which is required for the deployment.
+
 2. Create a copy of [this repo](https://github.com/lyc8503/UptimeFlare) in your account via clicking `Use this template`. Optionally make it private if you don't want others to see your monitor definitions. (You may directly include token there).
 
    ![Create your own repo](https://github.com/lyc8503/UptimeFlare/assets/36782264/424d7be4-fec9-4c62-8efe-2ba486084111)
