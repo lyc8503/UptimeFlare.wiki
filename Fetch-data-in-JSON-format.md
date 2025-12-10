@@ -25,3 +25,5 @@ Example Response:
   }
 }
 ```
+
+Also, you can use the data in a badge: [#163](https://github.com/lyc8503/UptimeFlare/pull/163)
