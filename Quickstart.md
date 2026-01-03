@@ -6,9 +6,9 @@
 
 To setup your own Uptimeflare on Cloudflare:
 
-1. Create an API Token at https://dash.cloudflare.com/profile/api-tokens, using `Edit Cloudflare Workers` template.
+1. Create an API Token at https://dash.cloudflare.com/profile/api-tokens, using `Edit Cloudflare Workers` template. **Add D1 Edit permission manually to the template.**
 
-   ![Creating Cloudflare API Token](https://github.com/lyc8503/UptimeFlare/assets/36782264/a4e2ba57-6cae-49c0-a82a-e6dd0a141505)
+   ![Create Cloudflare API token](https://github.com/user-attachments/assets/c71bfb4b-bec7-4bd1-865d-6190909d22ea)
 
    <mark>Note</mark>: If you're using a new Cloudflare account or you've never used any Workers-related features before, please go to the dashboard and open the Workers menu. Opening the [Workers landing page](https://dash.cloudflare.com/?to=/:account/workers-and-pages) for the first time will *silently* create a workers.dev subdomain automatically, which is required for the deployment. (issue [#13](https://github.com/lyc8503/UptimeFlare/issues/13))
 
