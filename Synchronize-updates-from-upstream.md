@@ -6,6 +6,8 @@ This project will be updated from time to time with new features, so if you wish
 
 This list documents the dates of incompatible changes in UptimeFlare. If your older version predates a certain date, you may need to **update your configuration file** after upgrading (depends on whether you're using the corresponding feature).
 
+- **[2026/01/03]** UptimeFlare has migrated from KV storage to D1. You need to **update your existing API Token** in the Dashboard to include <ins>**D1 Edit**</ins> permission, then proceed with the update as below. Your incidents data will automatically sync to D1, and old KV data will be purged. Please note that it may take up to 12 hours to see complete latency data after the update.
+
 - **[2025/10/15]** We have revised the notification function to utilize a more universal webhook configuration. Users relying on the original Apprise implementation should update their configuration files. Please refer to docs: [Setup Notification](https://github.com/lyc8503/UptimeFlare/wiki/Setup-notification).
 
 - **[2025/05/01]** The new maintenance feature requires a minor modification to the configuration file. See the configuration file template on master for details.
